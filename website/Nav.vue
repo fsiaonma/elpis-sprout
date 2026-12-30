@@ -1,12 +1,11 @@
 <script setup>
 import { en, t, link, repo } from './story'
-import { ArrowLeft } from 'lucide-vue-next'
 defineProps({ demo: Boolean })
 </script>
 <template>
   <header>
     <div class="shell topbar">
-      <a class="brand" :href="link(demo ? '../' : './')"
+      <a class="brand" :aria-label="t('小芽官网首页', 'Sprout home')" :href="link(demo ? '../' : './')"
         ><img :src="demo ? '../site/icon.svg' : './site/icon.svg'" width="35" height="37" alt="" />{{
           t('小芽', 'Sprout')
         }}
@@ -17,9 +16,9 @@ defineProps({ demo: Boolean })
           t('核心能力', 'Features')
         }}</a>
         <a href="#start">{{ t('快速开始', 'Quick start') }}</a>
+        <a class="demo-link" :href="link('demo/', 0)">{{ t('在线体验', 'Live Demo') }}</a>
         <a href="https://github.com/fsiaonma/elpis">Elpis</a>
       </nav>
-      <a v-else class="home" :href="link('../')"><ArrowLeft />{{ t('回官网', 'Home') }}</a>
       <div class="tools">
         <a :href="repo" class="github" aria-label="GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor">
