@@ -1,0 +1,64 @@
+{
+  "name": "elpis-sprout",
+  "version": "0.8.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@fsiaonma/elpis": "3.0.0",
+    "@nestjs/common": "12.8.0",
+    "@nestjs/core": "12.8.0",
+    "md5": "2.3.0",
+    "node-llama-cpp": "3.22.5",
+    "qrcode": "1.5.4",
+    "vue": "3.5.48",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "jsqr": "1.4.0",
+    "lucide-vue-next": "^1.0.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "7.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "5.9",
+    "vue-tsc": "^3.4.5",
+    "vite": "8.4.6",
+    "@vitejs/plugin-vue": "6.1.2"
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "dev": "npm run build && npm start",
+    "stop": "node --experimental-sqlite scripts/stop.cjs",
+    "start": "node --experimental-sqlite --env-file-if-exists=.env server.js",
+    "build": "npm run compile && vue-tsc -p tsconfig.web.json && node --experimental-sqlite build.js",
+    "test": "npm run compile && node --experimental-sqlite --test test/*.test.cjs",
+    "verify:business": "npm run compile && elpis capability verify family.plan && node --experimental-sqlite scripts/business/verify.cjs",
+    "test:browser": "node --experimental-sqlite scripts/business/verify.cjs --browser",
+    "test:live": "npm run compile && node --experimental-sqlite --env-file-if-exists=.env scripts/business/verify.cjs --live",
+    "test:live:browser": "node --experimental-sqlite --env-file-if-exists=.env scripts/business/verify.cjs --live --live-browser",
+    "eval": "npm run compile && node --experimental-sqlite scripts/evaluate.cjs",
+    "eval:live": "npm run compile && node --experimental-sqlite --env-file-if-exists=.env scripts/evaluate.cjs --live",
+    "review": "node --experimental-sqlite scripts/gate.cjs",
+    "release:check": "node --experimental-sqlite scripts/gate.cjs --release",
+    "ops": "node --experimental-sqlite scripts/ops.cjs",
+    "test:https": "node --experimental-sqlite scripts/business/verify.cjs --https",
+    "phone:on": "node scripts/phone.cjs on",
+    "phone:off": "node scripts/phone.cjs off",
+    "test:phone": "node --experimental-sqlite scripts/business/verify.cjs --phone",
+    "test:local": "node --experimental-sqlite scripts/business/verify.cjs --local",
+    "model:install": "sh scripts/model.sh",
+    "ai:check": "node --env-file-if-exists=.env scripts/bailian.cjs",
+    "test:routing": "node --experimental-sqlite scripts/business/verify.cjs --routing",
+    "test:actual": "node --experimental-sqlite --env-file-if-exists=.env scripts/business/verify.cjs --live --actual",
+    "build:site": "vite build --config website/vite.config.mjs",
+    "test:site": "node scripts/business/site.cjs"
+  },
+  "overrides": {
+    "cmake-js": {
+      "tar": "8.2.3"
+    }
+  }
+}

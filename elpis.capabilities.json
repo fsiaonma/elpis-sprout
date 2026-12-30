@@ -1,0 +1,23 @@
+[
+  {
+    "id": "family.plan",
+    "purpose": "按月龄和家庭历史生成有来源的个性化照护计划",
+    "contract": "授权家庭、观察和已办 → 有依据的计划与变更",
+    "implementation": "app/core/guide.ts#plan",
+    "entries": ["app/modules/home/home.module.ts", "app/skills/family.skill.ts"],
+    "skills": ["family-plan"],
+    "rules": "sdd/v7/spec.md",
+    "evidence": "sdd/v7/spec.md#decision",
+    "verify": "scripts/business/check.cjs",
+    "analysis": {
+      "sources": ["app/core", "app/modules", "app/agents", "app/skills", "scripts/inference"],
+      "knowledge": [
+        {
+          "category": "business_rule",
+          "title": "观察优先",
+          "quote": "月龄只筛参考范围，未观察不能断言会扶走"
+        }
+      ]
+    }
+  }
+]

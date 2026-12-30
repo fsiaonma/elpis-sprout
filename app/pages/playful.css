@@ -1,0 +1,724 @@
+:root {
+  --ink: #383249;
+  --sub: #746d82;
+  --green: #7252b8;
+  --line: #ebe7f1;
+  --paper: #fcfaf7;
+  --shadow: 0 12px 45px #6c499c13;
+  --title: 'Arial Rounded MT Bold', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --sky:
+    radial-gradient(ellipse at 100% 100%, #fff6c9 2%, transparent 37%),
+    radial-gradient(ellipse at 14% 100%, #ffe8e8, transparent 58%),
+    linear-gradient(135deg, #e4e0ff, #efebff 60%, #ffe5dc);
+}
+body {
+  display: flow-root;
+  font-family: var(--title);
+  background: linear-gradient(170deg, #f5f1ff 0, transparent 460px), #fffcf8;
+}
+.wrap.simple {
+  max-width: 912px;
+}
+.brand,
+.top .brand {
+  color: #553d8a;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+}
+.brand img {
+  width: 34px;
+}
+.top {
+  height: 72px;
+}
+.family-button,
+.tools .phoneOpen,
+.tools .mode {
+  color: #625870;
+}
+.tools .mode {
+  color: var(--green);
+  border-color: #ded3f3;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #9d84e9;
+  outline-offset: 3px;
+}
+.journey {
+  border-radius: 32px;
+  background: var(--sky);
+  padding: 32px 38px;
+  min-height: 205px;
+  margin-bottom: 20px;
+  box-shadow:
+    inset 0 1px white,
+    0 6px 28px #8157aa08;
+}
+.journey::before,
+.intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55px 32px at 71% 100%, #fff9 98%, transparent),
+    radial-gradient(ellipse 76px 42px at 79% 103%, #fff9 98%, transparent),
+    radial-gradient(ellipse 85px 65px at 100% 100%, #fff9 98%, transparent),
+    radial-gradient(ellipse 68px 32px at 91% 101%, #fff9 98%, transparent),
+    radial-gradient(circle at 64% 36%, #fff 0 5px, transparent 6px),
+    radial-gradient(circle at 90% 15%, #fff 0 4px, transparent 5px),
+    radial-gradient(circle at 94% 75%, #fff 0 7px, transparent 8px),
+    radial-gradient(circle at 59% 73%, #fff 0 3px, transparent 4px);
+}
+.journey .buddy {
+  width: min(34%, 308px);
+  right: 4%;
+  z-index: 0;
+}
+.garden-copy,
+.capture,
+.quick-catch,
+.insight {
+  position: relative;
+  z-index: 1;
+}
+.garden-copy {
+  max-width: 59%;
+}
+.garden-copy h1,
+.garden-copy h1.longName {
+  font: 750 34px/1.3 var(--title);
+  letter-spacing: 0.02em;
+  color: #3b3052;
+}
+.garden-copy .age-words {
+  display: inline-block;
+  margin-left: 0.18em;
+}
+.garden-copy strong {
+  position: relative;
+  font: 800 1.18em/1 var(--title);
+  color: #7854c5;
+  letter-spacing: -0.03em;
+  isolation: isolate;
+}
+.garden-copy strong:after {
+  position: absolute;
+  content: '';
+  inset: auto -3px 1px;
+  height: 0.22em;
+  border-radius: 50%;
+  rotate: -5deg;
+  background: #ffd878;
+  z-index: -1;
+}
+.garden-hint,
+.last-entry,
+.sample-tag {
+  color: #675777;
+  font-weight: 500;
+}
+.last-entry:hover {
+  color: #553a88;
+}
+.capture {
+  margin-top: 20px;
+  width: 58%;
+  box-shadow:
+    0 4px 14px #7642850e,
+    0 3px 0 #64409c0a;
+  background: #fffffff7;
+  border-radius: 22px;
+}
+.capture:focus-within {
+  box-shadow:
+    0 0 0 3px #9471dd3b,
+    0 4px 22px #77588b14;
+}
+.input-line textarea::placeholder {
+  color: #8d8399;
+}
+.send-line,
+.primary,
+.modal .primary {
+  color: #fff;
+  background: #7855c5;
+  border-radius: 15px;
+  box-shadow: 0 3px 0 #6144a4;
+  translate: 0 -1px;
+}
+.send-line:hover,
+.primary:hover,
+.modal .primary:hover {
+  background: #6746b7;
+  color: white;
+}
+.send-line:active,
+.primary:active {
+  translate: 0 1px;
+  box-shadow: none;
+}
+.quick-catch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 15px;
+  max-width: 61%;
+  flex-wrap: wrap;
+}
+.quick-catch > span {
+  font-size: 13px;
+  color: #75607d;
+  margin-right: 3px;
+}
+.quick-catch button {
+  min-height: 42px;
+  font-size: 14px;
+  padding: 0 13px;
+  gap: 4px;
+  border-radius: 20px;
+  background: #ffffffc9;
+  color: #58486d;
+  font-weight: 550;
+  box-shadow: 0 2px 0 #7e4ba116;
+  border: 1px solid white;
+}
+.quick-catch button:hover {
+  background: #fff;
+  translate: 0 -2px;
+}
+.quick-catch button:active {
+  translate: 0 1px;
+}
+.quick-catch button.got {
+  color: #347060;
+  background: #effff5;
+  opacity: 1;
+  box-shadow: none;
+}
+.quick-catch svg {
+  width: 14px;
+  height: 14px;
+}
+.line-preview {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 9px;
+  line-height: 1.65;
+  background: #f6f2ff;
+  border-radius: 13px;
+  font-size: 13px;
+  color: #6546a0;
+  margin: 0 0 9px;
+  overflow-wrap: anywhere;
+}
+.line-preview svg {
+  width: 15px;
+}
+.insight {
+  align-items: center;
+  color: #543f79;
+  max-width: 59%;
+  font-size: 14px;
+}
+.insight .origin {
+  min-height: 40px;
+}
+.notice,
+.facts,
+.note:not(.alert) {
+  background: #f2efff;
+  color: #50416d;
+}
+.capture.reviewing .quote {
+  display: none;
+}
+.capture.reviewing .facts {
+  margin: 10px 0 0;
+}
+.capture.reviewing h2 {
+  font-size: 17px;
+}
+.extra-observation {
+  font-size: 14px;
+  color: var(--sub);
+  padding-block: 6px;
+}
+.extra-observation summary {
+  min-height: 38px;
+  line-height: 38px;
+}
+.month-guide {
+  border: 1px solid #f1ecf6;
+  border-radius: 30px;
+  box-shadow: 0 8px 32px #63449008;
+}
+.guide-head {
+  padding-block: 15px;
+}
+.guide-head h2 {
+  font-weight: 750;
+  color: #3c3350;
+  letter-spacing: 0.02em;
+}
+.guide-item {
+  border-color: #f1edf4;
+}
+.age-axis .age-select {
+  background: #f4f0fe;
+  color: #6445a9;
+  border-radius: 16px;
+}
+.age-axis > button {
+  color: #736588;
+}
+.age-axis > button:hover,
+.age-track button:hover {
+  background: #f4effe;
+}
+.age-track button[aria-pressed='true'] {
+  background: #7252b8;
+}
+.guide-line b {
+  font-weight: 670;
+}
+.guide-item .guide-symbol {
+  background: transparent;
+  width: 48px;
+  height: 48px;
+  border-radius: 0;
+  transition: transform 0.24s ease-out;
+}
+.guide-item .guide-symbol .toy {
+  width: 46px;
+  height: 46px;
+  stroke-width: 2.15;
+  filter: drop-shadow(0 2px 0 #5729480b);
+}
+.guide-line:hover .guide-symbol,
+.guide-item.opened .guide-symbol {
+  transform: rotate(-8deg) scale(1.09);
+}
+.guide-arrow {
+  color: #9d93ab;
+}
+.guide-copy {
+  color: #686174;
+}
+.guide-item .guide-copy small {
+  color: #3f796a;
+}
+.guide-line:hover .guide-copy,
+.guide-item.opened .guide-copy,
+.guide-part h3,
+.guide-body .guide-refs summary {
+  color: #7150b4;
+}
+.guide-part p {
+  color: #514a61;
+}
+.guide-body .new-keys button {
+  background: #f4f0fd;
+  color: #6646a2;
+  border-color: transparent;
+}
+.guide-body .record-keys button:hover {
+  background: #efe9fc;
+  border-color: #d7cff2;
+}
+.guide-note {
+  border-color: #f1edf4;
+}
+.modal .profile-fields summary svg,
+.modal .memberLink svg {
+  color: #8665cb;
+}
+.pills button.chosen,
+.swap button.chosen {
+  background: var(--green);
+  color: #fff;
+}
+.pills button {
+  background: #f5f1fd;
+  color: #635479;
+}
+.toast {
+  background: #44345e;
+  border-radius: 18px;
+}
+.toast button {
+  color: #ffe7a3;
+  min-height: 36px;
+}
+body:has(main.simple) .toast {
+  inset: auto 10px calc(18px + env(safe-area-inset-bottom, 0px));
+  padding: 8px 16px;
+  line-height: 1.6;
+  animation: appear 0.24s ease-out;
+}
+@media (min-width: 801px) {
+  .simple .guide-line {
+    grid-template-columns: 48px minmax(100px, 17%) 1fr 20px;
+    min-height: 73px;
+  }
+  .simple .guide-body {
+    padding-left: 66px;
+  }
+}
+@media (max-width: 900px) and (min-width: 801px) {
+  .journey {
+    padding: 28px;
+  }
+  .quick-catch {
+    gap: 6px;
+  }
+  .quick-catch button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 800px) {
+  .top {
+    height: 61px;
+  }
+  .top .brand {
+    font-size: 21px;
+  }
+  .top .brand img {
+    width: 30px;
+  }
+  .journey {
+    padding: 18px 16px 16px;
+    margin-bottom: 15px;
+    border-radius: 26px;
+    min-height: 146px;
+  }
+  .garden-copy {
+    min-height: 91px;
+    max-width: 62%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .garden-copy h1,
+  .garden-copy h1.longName {
+    font-size: clamp(21px, 5.75vw, 28px);
+  }
+  .garden-copy .longName,
+  .garden-copy h1:has(.age-words) {
+    text-wrap: initial;
+  }
+  .garden-copy h1.longName {
+    font-size: 18px;
+  }
+  .garden-hint {
+    font-size: 13px;
+    text-wrap: balance;
+    margin-top: 7px;
+  }
+  .last-entry {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .journey .buddy {
+    right: 1%;
+    width: min(40%, 190px);
+    top: 4px;
+    translate: 0 0;
+  }
+  .journey::before {
+    mask-image: linear-gradient(105deg, transparent 50%, black 72%);
+  }
+  .capture {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 18px;
+  }
+  .quick-catch {
+    gap: 6px;
+    max-width: 100%;
+    margin-top: 12px;
+  }
+  .quick-catch button {
+    min-height: 38px;
+    font-size: 13px;
+    padding-inline: 10px;
+    gap: 2px;
+  }
+  .quick-catch > span {
+    font-size: 12px;
+    margin: 0;
+  }
+  .insight {
+    max-width: 100%;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .input-line textarea::placeholder {
+    font-size: 14px;
+  }
+  .guide-item {
+    margin: 0 16px;
+  }
+  .month-guide {
+    border-radius: 25px;
+  }
+  .guide-head {
+    padding: 10px 16px;
+  }
+  .guide-item .guide-symbol {
+    width: 42px;
+    height: 42px;
+  }
+  .guide-item .guide-symbol .toy {
+    width: 41px;
+    height: 41px;
+  }
+  .guide-line,
+  .simple .guide-line {
+    grid-template-columns: 42px minmax(0, 1fr) 16px;
+    min-height: 68px;
+    gap: 0 11px;
+  }
+  .guide-copy {
+    font-size: 13.5px;
+  }
+  .guide-head h2 {
+    font-size: 17px;
+  }
+  .guide-part h3 {
+    font-size: 14px;
+  }
+  .guide-body .action-copy {
+    font-size: 14px;
+    min-height: 43px;
+  }
+  .guide-body {
+    padding: 0 4px 12px;
+  }
+  .sample-tag {
+    margin: 0 0 2px;
+  }
+  .send-line {
+    border-radius: 13px;
+  }
+}
+@media (min-width: 445px) and (max-width: 800px) {
+  .garden-copy {
+    min-height: 117px;
+  }
+}
+@media (max-width: 380px) {
+  .quick-catch > span {
+    position: absolute;
+    clip-path: inset(100%);
+  }
+  .quick-catch button {
+    flex: 1;
+    padding-inline: 4px;
+    min-height: 38px;
+  }
+  .journey {
+    padding-inline: 12px;
+  }
+  .garden-copy h1 {
+    font-size: 20px;
+  }
+  .guide-item {
+    margin-inline: 12px;
+  }
+  .guide-copy {
+    font-size: 12px;
+  }
+  .guide-head {
+    padding-inline: 12px;
+  }
+  .guide-item .guide-symbol .toy {
+    width: 36px;
+    height: 36px;
+  }
+  .guide-line,
+  .simple .guide-line {
+    gap: 0 7px;
+    grid-template-columns: 38px minmax(0, 1fr) 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-catch button:hover {
+    translate: none;
+  }
+}
+.permission {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6a617c;
+  margin: 9px 8px 12px;
+  text-wrap: pretty;
+}
+.permission button {
+  font-size: inherit;
+  color: #6341ab;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 365px) {
+  .line-controls {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .line-controls .send-line {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .line-controls .discard {
+    width: 34px;
+  }
+}
+
+/* The advice and the age comparison occupy the same place in the guide. */
+.month-guide {
+  scroll-margin-top: 68px;
+}
+.month-guide .insight,
+.stage-note {
+  max-width: none;
+  background: #f6f3ff;
+  color: #534070;
+  border-radius: 16px;
+  margin: 0 22px 13px;
+  padding: 12px 16px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.month-guide .insight {
+  align-items: baseline;
+}
+.advice-context {
+  color: #6a5786;
+  display: block;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.pending-observation {
+  display: block;
+  color: #946121;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.insight .origin {
+  color: #6743a7;
+  min-height: 32px;
+}
+.row-advice {
+  display: block;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #6843a6;
+  margin-top: 4px;
+}
+.row-advice svg {
+  height: 15px;
+  vertical-align: -2px;
+}
+.focus-label {
+  color: #7046a7;
+  background: #f3efff;
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 7px;
+  border-radius: 7px;
+  font-size: 12px;
+  vertical-align: 1px;
+}
+.journey.preview .buddy {
+  max-width: 246px;
+}
+@media (max-width: 800px) {
+  .journey.preview .buddy {
+    max-width: 175px;
+  }
+  .month-guide .insight,
+  .stage-note {
+    margin: 0 16px 10px;
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+  .month-guide .insight {
+    display: block;
+    position: static;
+    padding-top: 6px;
+  }
+  .insight .origin {
+    padding: 0;
+  }
+  .row-advice {
+    font-size: 13px;
+  }
+}
+
+.month-guide .plan-lead {
+  display: block;
+  padding: 12px 19px 16px;
+  background: linear-gradient(112deg, #f3efff, #faf7ff 68%, #fff6ed);
+}
+.plan-meta,
+.preview-growth button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #685387;
+}
+.plan-meta .origin {
+  padding: 0;
+  gap: 5px;
+}
+.plan-lead strong {
+  display: block;
+  color: #392858;
+  font-size: 17px;
+  line-height: 1.58;
+  font-weight: 650;
+  margin: 3px 0 7px;
+}
+.plan-lead .advice-context {
+  color: #715a83;
+  margin: 0;
+}
+.growth-goal {
+  color: #443659;
+  font-weight: 640;
+}
+.growth-goal ~ .row-advice {
+  color: #655878;
+}
+.preview-growth button {
+  font-size: 14px;
+  padding: 10px 16px;
+  color: #6446a0;
+  margin: 0 0 8px;
+}
+.preview-growth svg {
+  width: 16px;
+}
+.plan-basis small {
+  display: block;
+}
+@media (max-width: 800px) {
+  .month-guide .plan-lead {
+    padding: 6px 13px 12px;
+  }
+  .plan-lead strong {
+    font-size: 15px;
+  }
+  .plan-lead .advice-context {
+    font-size: 12px;
+  }
+  .preview-growth button {
+    gap: 5px;
+    font-size: 13px;
+  }
+}

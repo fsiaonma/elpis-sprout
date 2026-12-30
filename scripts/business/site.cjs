@@ -1,0 +1,105 @@
+const { chromium } = require('playwright-core')
+const assert = require('node:assert/strict')
+async function test() {
+  const live = process.argv.includes('--pages')
+  const server = live
+    ? null
+    : await (
+        await import('vite')
+      ).preview({
+        configFile: 'website/vite.config.mjs',
+        base: '/elpis-sprout/',
+        preview: { host: '127.0.0.1', port: 9177, strictPort: true },
+      })
+  const root = live ? 'https://fsiaonma.github.io/elpis-sprout/' : 'http://127.0.0.1:9177/elpis-sprout/'
+  const browser = await chromium.launch({ channel: 'chrome', headless: true })
+  try {
+    for (const width of [1280, 390, 320, 820]) {
+      const p = await browser.newPage({
+        viewport: { width, height: width === 1280 ? 840 : 850 },
+        isMobile: width < 600,
+        hasTouch: width < 600,
+        reducedMotion: 'reduce',
+      })
+      p.setDefaultTimeout(live ? 20000 : 4500)
+      const errors = []
+      p.on('request', (r) => {
+        if (r.method() !== 'GET' || !r.url().startsWith(root)) errors.push(r.url())
+      })
+      p.on('pageerror', (e) => errors.push(e.message))
+      p.on('response', (r) => {
+        if (r.status() >= 400) errors.push(r.url() + ' ' + r.status())
+      })
+      const fit = async () =>
+        assert.ok(
+          await p.evaluate(() => document.body.scrollWidth <= window.innerWidth),
+          width + 'px overflow ' + p.url(),
+        )
+      const shot = async (name) => {
+        if (live) return
+        await p.screenshot({ path: 'evidence/website-' + name + '-' + width + '.png' })
+      }
+      await p.goto(root)
+      await p.locator('.meadow').waitFor()
+      await shot('home')
+      await fit()
+      if (!live && width === 1280 && process.argv.includes('--cover')) {
+        await p.screenshot({
+          path: 'website/public/site/cover.png',
+          clip: { x: 40, y: 0, width: 1200, height: 630 },
+        })
+      }
+      await p.locator('.buddy').click()
+      await p.locator('.buddy.hello').waitFor()
+      await p.locator('.languages button').last().click()
+      await fit()
+      assert.match(await p.locator('h1').innerText(), /cruising/)
+      await p.locator('.languages button').first().click()
+      for (const [i, phrase] of ['软球', '轻柔', '奶瓶'].entries()) {
+        await p.locator('.notes button').nth(i).click()
+        assert.ok((await p.locator('.plan').innerText()).includes(phrase))
+      }
+      await p.locator('.section-top a').click()
+      await p.locator('.paper').waitFor()
+      assert.equal(
+        await p
+          .locator('.chapters [aria-pressed=true]')
+          .innerText()
+          .then((x) => x.includes('指东西')),
+        true,
+      )
+      await p.locator('.chapters button').first().click()
+      await shot('demo')
+      for (let i = 0; i < 4; i++) {
+        await p.locator('.paper .cta').click()
+        await p.locator('.result').waitFor()
+        await p.locator('.why').click()
+        assert.ok(
+          (await p.locator('.evidence a').getAttribute('href')).endsWith(
+            i === 3 ? '15-months.html' : '1-year.html',
+          ),
+        )
+        await fit()
+        if (!i) await shot('result')
+        if (i < 3) await p.locator('.paper .cta').click()
+      }
+      await p.locator('.paper .ghost').click()
+      await p.locator('.languages button').last().click()
+      await p.locator('.paper .cta').click()
+      await fit()
+      await p.locator('.home').click()
+      await p.locator('.hero').waitFor()
+      assert.match(await p.locator('h1').innerText(), /cruising/)
+      assert.deepEqual(errors, [])
+      console.log(width + 'px bilingual, replay, source and privacy checks OK')
+      await p.close()
+    }
+  } finally {
+    await browser.close()
+    await server?.close()
+  }
+}
+test().catch((e) => {
+  console.error(e)
+  process.exitCode = 1
+})

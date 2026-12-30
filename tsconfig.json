@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2022",
+    "strict": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "skipLibCheck": true,
+    "rootDir": "app",
+    "outDir": "dist",
+    "types": ["node"]
+  },
+  "include": ["app/**/*.ts"],
+  "exclude": ["app/pages"]
+}
