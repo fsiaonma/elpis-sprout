@@ -41,6 +41,16 @@ async function test() {
       }
       await p.goto(root)
       await p.locator('.meadow').waitFor()
+      const checkTitle = async (expected) => {
+        const title = p.locator('.hero h1')
+        assert.match(await title.innerText(), expected)
+        const lines = await title.evaluate((el) =>
+          Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)),
+        )
+        assert.equal(lines, 2, 'hero headline at ' + width + 'px')
+      }
+      await checkTitle(/小芽 · AI 育儿助手\s*定制每月成长计划/)
+      assert.equal(await p.title(), await p.locator('meta[property="og:title"]').getAttribute('content'))
       await shot('home')
       await fit()
       if (!live && width === 1280 && process.argv.includes('--cover')) {
@@ -62,7 +72,7 @@ async function test() {
       await p.locator('.buddy.hello').waitFor()
       await p.locator('.languages button').last().click()
       await fit()
-      assert.match(await p.locator('h1').innerText(), /cruising/)
+      await checkTitle(/小芽 Sprout\s*Monthly play plans/)
       await p.locator('.languages button').first().click()
       for (const [i, phrase] of ['软球', '轻柔', '奶瓶'].entries()) {
         await p.locator('.notes button').nth(i).click()
@@ -98,7 +108,7 @@ async function test() {
       await fit()
       await brand.click()
       await p.locator('.hero').waitFor()
-      assert.match(await p.locator('h1').innerText(), /cruising/)
+      await checkTitle(/小芽 Sprout\s*Monthly play plans/)
       assert.equal(await demo.innerText(), 'Live Demo')
       assert.ok(await demo.isVisible())
       assert.equal(await demo.getAttribute('href'), 'demo/?lang=en&story=0')

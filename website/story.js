@@ -49,7 +49,7 @@ export function init(demo = false) {
     document.documentElement.lang = t('zh-CN', 'en')
     document.title = demo
       ? t('小芽使用示例 · 小满的成长计划', 'Sprout · Explore a sample plan')
-      : t('小芽 Sprout · 宝宝的 AI 成长计划', 'Sprout · An AI play guide for your baby')
+      : t('小芽 · AI 育儿助手，定制每月成长计划', '小芽 Sprout · Monthly play plans for your baby')
     const url = new URL(location.href)
     if (en.value) url.searchParams.set('lang', 'en')
     else url.searchParams.delete('lang')

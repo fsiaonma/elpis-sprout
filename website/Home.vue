@@ -66,18 +66,18 @@ const features = computed(() => [
     <section class="hero">
       <div class="intro">
         <div class="eyebrow">
-          <Leaf />{{ t('1–24 月龄 · AI 育儿助手', '1–24 MONTHS · AI PARENTING GUIDE') }}
+          <Leaf />{{ t('适合 1–24 月龄 · 基于 Elpis', '1–24 MONTHS · BUILT ON ELPIS') }}
         </div>
         <h1>
-          {{ t('宝宝会扶走了，', 'Baby is cruising.') }}<br /><em>{{
-            t('接下来怎么玩？', 'What’s next?')
+          {{ t('小芽 · AI 育儿助手', '小芽 Sprout') }}<br /><em>{{
+            t('定制每月成长计划', 'Monthly play plans')
           }}</em>
         </h1>
         <p>
           {{
             t(
-              '用一句话记下宝宝的新变化。小芽结合月龄和家人的记录，帮你想好今天怎么玩、下次看什么。',
-              'Tell Sprout what changed today. It pairs your baby’s age with family observations to suggest a game and a detail to watch for next.',
+              '用一句话记下宝宝的新变化。小芽结合月龄、宝宝已会的本领和家人的记录，告诉你今天怎么玩、下次留意什么。',
+              'Share a new skill in one sentence. Sprout uses AI to turn your baby’s age and family observations into a game for today and a detail to watch for next time.',
             )
           }}
         </p>
@@ -149,8 +149,7 @@ const features = computed(() => [
         }}
       </p>
       <div class="command">
-        <code ref="code">{{ install }}</code
-        ><button @click="copy">
+        <code ref="code">{{ install }}</code><button @click="copy">
           <Check v-if="copied" /><Copy v-else />{{ copied ? t('已复制', 'Copied') : t('复制', 'Copy') }}
         </button>
       </div>
@@ -175,7 +174,6 @@ const features = computed(() => [
         '小芽仅供家庭照护参考，不提供诊断或治疗。',
         'Sprout is for family use and does not provide diagnosis or treatment.',
       )
-    }}</span
-    ><a href="https://github.com/fsiaonma/elpis">Built on Elpis <ArrowUpRight /></a>
+    }}</span><a href="https://github.com/fsiaonma/elpis">Built on Elpis <ArrowUpRight /></a>
   </footer>
 </template>

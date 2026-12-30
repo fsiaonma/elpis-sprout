@@ -8,7 +8,7 @@
 
 [官网](https://fsiaonma.github.io/elpis-sprout/) · [使用示例](https://fsiaonma.github.io/elpis-sprout/demo/) · [本机运行](#本机运行) · [English](README.md)
 
-<a href="https://fsiaonma.github.io/elpis-sprout/demo/"><img src="docs/site/cover.png" width="900" alt="小芽官网"></a>
+<a href="https://fsiaonma.github.io/elpis-sprout/demo/"><img src="docs/site/cover.png" width="900" alt="小芽 · AI 育儿助手，定制每月成长计划"></a>
 
 </div>
 

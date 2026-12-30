@@ -411,8 +411,8 @@ footer.shell {
   padding: 40px 0;
   flex-wrap: wrap;
 }
-:lang(en) h1 {
-  font-size: clamp(36px, 4.55vw, 60px);
+:lang(en) .hero h1 {
+  font-size: min(4.1vw, 52px);
   line-height: 1.18;
 }
 :lang(en) .eyebrow {
@@ -479,8 +479,10 @@ footer.shell {
     font-size: 13px;
     padding: 4px 12px;
   }
-  h1,
-  :lang(en) h1 {
+  :lang(en) .hero h1 {
+    font-size: min(8.4vw, 46px);
+  }
+  h1 {
     font-size: clamp(33px, 9.6vw, 48px);
     margin: 16px 0 12px;
   }

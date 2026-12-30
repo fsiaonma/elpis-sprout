@@ -8,7 +8,7 @@
 
 [Website](https://fsiaonma.github.io/elpis-sprout/?lang=en) · [Interactive example](https://fsiaonma.github.io/elpis-sprout/demo/?lang=en) · [Quick start](#quick-start) · [简体中文](README.zh-CN.md)
 
-<a href="https://fsiaonma.github.io/elpis-sprout/demo/"><img src="docs/site/cover.png" width="900" alt="小芽 Sprout · 宝宝会扶走了，接下来怎么玩？"></a>
+<a href="https://fsiaonma.github.io/elpis-sprout/demo/"><img src="docs/site/cover.png" width="900" alt="小芽 · AI 育儿助手，定制每月成长计划"></a>
 </div>
 
 Sprout is a Chinese-language parenting app built with [Elpis](https://github.com/fsiaonma/elpis), Vue and SQLite. The website and example are available in Chinese and English.
