@@ -17,6 +17,7 @@ async function test() {
     for (const width of [1280, 390, 320, 820]) {
       const p = await browser.newPage({
         viewport: { width, height: width === 1280 ? 840 : 850 },
+        locale: 'en-US',
         isMobile: width < 600,
         hasTouch: width < 600,
         reducedMotion: 'reduce',
@@ -39,6 +40,21 @@ async function test() {
         if (live) return
         await p.screenshot({ path: 'evidence/website-' + name + '-' + width + '.png' })
       }
+      const chinese = p.getByRole('button', { name: '中文', exact: true })
+      const english = p.getByRole('button', { name: 'English', exact: true })
+      const language = async (isEnglish) => {
+        assert.equal(await (isEnglish ? english : chinese).getAttribute('aria-pressed'), 'true')
+        assert.equal(await p.locator('html').getAttribute('lang'), isEnglish ? 'en' : 'zh-CN')
+        assert.equal(new URL(p.url()).searchParams.get('lang'), isEnglish ? 'en' : null)
+        assert.equal(
+          await p.locator('.buddy').getAttribute('aria-label'),
+          isEnglish ? 'Say hello to Sprout' : '和小芽打招呼',
+        )
+        assert.equal(
+          /[一-龥]/.test(await p.locator('meta[name="description"]').getAttribute('content')),
+          !isEnglish,
+        )
+      }
       await p.goto(root)
       await p.locator('.meadow').waitFor()
       const checkTitle = async (expected) => {
@@ -51,6 +67,7 @@ async function test() {
       }
       await checkTitle(/小芽 · AI 育儿助手\s*定制每月成长计划/)
       assert.equal(await p.title(), await p.locator('meta[property="og:title"]').getAttribute('content'))
+      await language(false)
       await shot('home')
       await fit()
       if (!live && width === 1280 && process.argv.includes('--cover')) {
@@ -64,16 +81,19 @@ async function test() {
       assert.equal(await demo.innerText(), '在线体验')
       await demo.click()
       await p.locator('.paper').waitFor()
+      await language(false)
       assert.equal(await p.locator('header .home, header nav').count(), 0)
       assert.doesNotMatch(await p.locator('header').innerText(), /回官网/)
       await brand.locator('img').click()
       await p.locator('.hero').waitFor()
       await p.locator('.buddy').click()
       await p.locator('.buddy.hello').waitFor()
-      await p.locator('.languages button').last().click()
+      await english.click()
+      await language(true)
       await fit()
       await checkTitle(/小芽 Sprout\s*Monthly play plans/)
-      await p.locator('.languages button').first().click()
+      await chinese.click()
+      await language(false)
       for (const [i, phrase] of ['软球', '轻柔', '奶瓶'].entries()) {
         await p.locator('.notes button').nth(i).click()
         assert.ok((await p.locator('.plan').innerText()).includes(phrase))
@@ -100,10 +120,23 @@ async function test() {
         )
         await fit()
         if (!i) await shot('result')
+        if (i === 2) {
+          const title = p.locator('.result h2')
+          const before = await title.innerText()
+          await english.click()
+          await language(true)
+          assert.equal(await title.innerText(), 'Name the object they point to')
+          assert.equal(new URL(p.url()).searchParams.get('story'), '2')
+          assert.ok(await p.locator('.evidence').isVisible())
+          await chinese.click()
+          await language(false)
+          assert.equal(await title.innerText(), before)
+        }
         if (i < 3) await p.locator('.paper .cta').click()
       }
       await p.locator('.paper .ghost').click()
-      await p.locator('.languages button').last().click()
+      await english.click()
+      await language(true)
       await p.locator('.paper .cta').click()
       await fit()
       await brand.click()
@@ -112,6 +145,15 @@ async function test() {
       assert.equal(await demo.innerText(), 'Live Demo')
       assert.ok(await demo.isVisible())
       assert.equal(await demo.getAttribute('href'), 'demo/?lang=en&story=0')
+      await demo.click()
+      await p.locator('.paper').waitFor()
+      await language(true)
+      await p.reload()
+      await p.locator('.paper').waitFor()
+      await language(true)
+      await p.goto(root + 'demo/')
+      await p.locator('.paper').waitFor()
+      await language(false)
       assert.deepEqual(errors, [])
       console.log(width + 'px bilingual, replay, source and privacy checks OK')
       await p.close()

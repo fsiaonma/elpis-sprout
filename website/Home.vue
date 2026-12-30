@@ -163,7 +163,7 @@ const features = computed(() => [
           )
         }}
       </p>
-      <a :href="repo + '#quick-start'" class="textlink"
+      <a :href="repo + t('/blob/main/README.zh-CN.md#本机运行', '#quick-start')" class="textlink"
         >{{ t('查看千问配置与手机共享', 'Set up Qwen and family sharing') }}<ArrowUpRight
       /></a>
     </section>
@@ -174,6 +174,8 @@ const features = computed(() => [
         '小芽仅供家庭照护参考，不提供诊断或治疗。',
         'Sprout is for family use and does not provide diagnosis or treatment.',
       )
-    }}</span><a href="https://github.com/fsiaonma/elpis">Built on Elpis <ArrowUpRight /></a>
+    }}</span><a href="https://github.com/fsiaonma/elpis"
+      >{{ t('基于 Elpis 构建', 'Built on Elpis') }} <ArrowUpRight
+    /></a>
   </footer>
 </template>

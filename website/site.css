@@ -133,10 +133,12 @@ nav,
   gap: 0;
 }
 .languages button {
-  justify-content: center;
+  display: block;
+  text-align: center;
   font-size: 13px;
   line-height: 30px;
   min-width: 44px;
+  padding: 0 10px;
   border-radius: 30px;
   color: #796f88;
 }
@@ -452,6 +454,10 @@ footer.shell {
   .topbar {
     height: 63px;
   }
+  .languages button[lang='en'] {
+    text-transform: uppercase;
+  }
+  .languages button span,
   nav a:not(.demo-link),
   .github span {
     display: none;
@@ -590,6 +596,7 @@ footer.shell {
   }
   .languages button {
     min-width: 36px;
+    padding: 0 4px;
   }
   .brand img {
     width: 26px;

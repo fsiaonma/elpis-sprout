@@ -28,9 +28,11 @@ defineProps({ demo: Boolean })
           </svg>
           <span>GitHub</span></a
         >
-        <div class="languages" role="group" aria-label="Language">
-          <button :aria-pressed="!en" @click="en = false">中文</button
-          ><button :aria-pressed="en" @click="en = true">EN</button>
+        <div class="languages" role="group" :aria-label="t('切换语言', 'Language')">
+          <button type="button" lang="zh-CN" :aria-pressed="!en" @click="en = false">中文</button>
+          <button type="button" lang="en" aria-label="English" :aria-pressed="en" @click="en = true">
+            En<span>glish</span>
+          </button>
         </div>
       </div>
     </div>

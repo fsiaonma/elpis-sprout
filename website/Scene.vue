@@ -1,4 +1,5 @@
 <script setup>
+import { t } from './story'
 import Buddy from '../app/pages/Buddy.vue'
 </script>
 <template>
@@ -110,6 +111,6 @@ import Buddy from '../app/pages/Buddy.vue'
         <path d="M-17-18Q-3 0-17 18M17-18Q3 0 17 18" stroke="#fff5d0" stroke-width="5" />
       </g>
     </svg>
-    <Buddy />
+    <Buddy :aria-label="t('和小芽打招呼', 'Say hello to Sprout')" />
   </div>
 </template>

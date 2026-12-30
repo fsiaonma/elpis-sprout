@@ -46,8 +46,7 @@ const past = computed(
   <Nav demo />
   <main class="walkthrough shell">
     <div class="line">
-      <strong>{{ t('使用示例', 'Walkthrough') }}</strong
-      ><small>{{
+      <strong>{{ t('使用示例', 'Walkthrough') }}</strong><small>{{
         t('虚构家庭 · 千问结果回放 · 不上传数据', 'Fictional family · Recorded Qwen output · No uploads')
       }}</small>
     </div>
@@ -62,18 +61,18 @@ const past = computed(
           }}
         </p>
       </div>
-      <Buddy :celebrate="story + (show ? 8 : 0)" />
+      <Buddy :aria-label="t('和小芽打招呼', 'Say hello to Sprout')" :celebrate="story + (show ? 8 : 0)" />
     </div>
     <div class="chapters" role="group" :aria-label="t('示例场景', 'Scenarios')">
       <button v-for="(item, i) in chapters" :key="i" :aria-pressed="story === i" @click="story = i">
-        <span>{{ i + 1 }}</span
-        >{{ item }}
+        <span>{{ i + 1 }}</span>{{ item }}
       </button>
     </div>
     <section class="paper" aria-live="polite">
       <div class="line">
-        <b>{{ story === 3 ? t('家人的问题', 'Family question') : t('家人的记录', 'Family note') }}</b
-        ><small>{{ story + 1 }} / 4</small>
+        <b>{{ story === 3 ? t('家人的问题', 'Family question') : t('家人的记录', 'Family note') }}</b><small
+          >{{ story + 1 }} / 4</small
+        >
       </div>
       <blockquote>“{{ notes[story] }}”</blockquote>
       <div class="fact">
@@ -182,6 +181,9 @@ const past = computed(
   margin: 16px 0 22px;
   min-height: 180px;
   padding: 18px 5%;
+}
+.banner > div {
+  max-width: 61%;
 }
 .banner .buddy {
   width: min(38%, 223px);

@@ -6,7 +6,12 @@ export const t = (zh, english) => (en.value ? english : zh)
 export const repo = 'https://github.com/fsiaonma/elpis-sprout'
 export const install = 'git clone ' + repo + '.git && cd elpis-sprout && npm ci && npm run dev'
 export const story = ref(['0', '1', '2', '3'].includes(params.get('story')) ? Number(params.get('story')) : 0)
-export const link = (path, i) => path + '?lang=' + t('zh', 'en') + (i != null ? '&story=' + i : '')
+export function link(path, i) {
+  const query = new URLSearchParams()
+  if (en.value) query.set('lang', 'en')
+  if (i != null) query.set('story', String(i))
+  return query.size ? path + '?' + query : path
+}
 export const notes = computed(() => [
   t('小满扶着沙发挪了几步。', 'Manman took a few steps along the sofa.'),
   t('我学小狗叫，小满也跟着学。', 'I barked like a puppy and Manman copied me.'),
@@ -45,7 +50,15 @@ export const response = computed(() => {
   return { goal, action, observe, basis }
 })
 export function init(demo = false) {
+  const description = document.querySelector('meta[name="description"]')
+  const chineseDescription = description.content
   watchEffect(() => {
+    description.content = t(
+      chineseDescription,
+      demo
+        ? 'Explore four scenes with Manman, from cruising at 11 months to a preview at 15 months. This demo uses fictional observations and saved Qwen responses.'
+        : 'Sprout helps families turn observations and a baby’s age into a monthly play plan for ages 1 to 24 months.',
+    )
     document.documentElement.lang = t('zh-CN', 'en')
     document.title = demo
       ? t('小芽使用示例 · 小满的成长计划', 'Sprout · Explore a sample plan')

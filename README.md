@@ -6,7 +6,7 @@
 
 **Turn a family observation into a play idea for your baby, from 1 to 24 months.**
 
-[Website](https://fsiaonma.github.io/elpis-sprout/?lang=en) · [Interactive example](https://fsiaonma.github.io/elpis-sprout/demo/?lang=en) · [Quick start](#quick-start) · [简体中文](README.zh-CN.md)
+[官网](https://fsiaonma.github.io/elpis-sprout/) · [在线体验](https://fsiaonma.github.io/elpis-sprout/demo/) · [English website](https://fsiaonma.github.io/elpis-sprout/?lang=en) · [Quick start](#quick-start) · [简体中文](README.zh-CN.md)
 
 <a href="https://fsiaonma.github.io/elpis-sprout/demo/"><img src="docs/site/cover.png" width="900" alt="小芽 · AI 育儿助手，定制每月成长计划"></a>
 </div>
