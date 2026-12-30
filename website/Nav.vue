@@ -16,7 +16,7 @@ defineProps({ demo: Boolean })
           t('核心能力', 'Features')
         }}</a>
         <a href="#start">{{ t('快速开始', 'Quick start') }}</a>
-        <a class="demo-link" :href="link('demo/', 0)">{{ t('在线体验', 'Live Demo') }}</a>
+        <a class="demo-link" :href="link('demo/')">{{ t('在线体验', 'Live Demo') }}</a>
         <a href="https://github.com/fsiaonma/elpis">Elpis</a>
       </nav>
       <div class="tools">

@@ -17,7 +17,9 @@ Sprout is a Chinese-language parenting app built with [Elpis](https://github.com
 
 An 11-month-old starts cruising along the sofa. A parent records the change and confirms it. Sprout suggests a game, explains which observation it used and offers one detail to look for next time. When the family later records pointing, the language activity changes. They can preview month 15 without changing the child's profile.
 
-[Walk through the four scenes](https://fsiaonma.github.io/elpis-sprout/demo/?lang=en). This is a static replay of selected Qwen responses to fictional test records. The website has no family database, model credentials or live generation.
+[Try Sprout in English](https://fsiaonma.github.io/elpis-sprout/demo/?lang=en). Choose 11 months, enter “Baby is cruising along the sofa”, then choose **Try AI demo** and confirm. Expand Movement for the evidence or preview month 15. The site defaults to Chinese. Switch languages without losing the draft or plan.
+
+GitHub Pages loads the same Vue app, age guide and observation logic as the local installation. The site build substitutes an in-memory adapter for the family API. Use fictional details only. Reloading clears changes. Input is matched by rules to recorded Qwen examples or age-based guidance. Persistent storage, live models and device sharing require the local service.
 
 ## Quick start
 

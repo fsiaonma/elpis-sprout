@@ -8,6 +8,7 @@ import {
   type StoredGrowth,
 } from '../../core/growth'
 import { localModel, localChoice, localExtract, noteCandidates } from '../../core/local'
+import { state } from '../../core/state'
 import { observations } from '../../core/memory'
 import { Controller, Post, Req, Res, Module } from '@nestjs/common'
 import type { Request, Response } from 'express'
@@ -18,7 +19,7 @@ import { phone, pair, phoneInfo, bridgeKey } from '../../core/phone'
 import { randomUUID } from 'node:crypto'
 import { vault, digest, legacyDir, Access } from '../../core/vault'
 import { readFileSync, existsSync, unlinkSync } from 'node:fs'
-import { age, plan, fold, validate, Entry, Actions, carers, delta, extract } from '../../core/guide'
+import { age, fold, validate, Entry, Actions, carers, delta, extract } from '../../core/guide'
 import { applyChoice, buildContext, Choice, parseChoice } from '../../core/personal'
 import {
   session,
@@ -75,20 +76,6 @@ function create(day: string, demo: boolean): Family {
     entries: [],
     actions: {},
     lastDay: day,
-  }
-}
-function state(f: Family, day: string, offset = 0) {
-  const current = f.birth ? age(f.birth, day) : { m: f.months!, days: f.demo ? 23 : undefined }
-  const facts = fold(f.entries, offset ? 'future' : day, day)
-  const result = plan(current.m + offset, facts, f.region, f.actions, undefined, day)
-  if (offset) {
-    result.items.push(...result.paused)
-    result.paused = []
-  }
-  return {
-    current,
-    facts,
-    ...result,
   }
 }
 function present(db: Store, f: Family, day: string, changes: ReturnType<typeof delta>, access: Access) {

@@ -45,12 +45,23 @@ import {
   carers,
   fold,
   warning,
-  extract,
+  extract as parseObservation,
   uncertain,
   futureOnly,
   sources,
   labels as factLabels,
 } from '../core/guide.ts'
+const props = defineProps<{
+  sandbox?: {
+    home: string
+    storage: Storage
+    extract: typeof parseObservation
+    preview?: number
+  }
+}>()
+const localStorage = props.sandbox?.storage ?? window.localStorage
+const sessionStorage = props.sandbox?.storage ?? window.sessionStorage
+const extract = props.sandbox?.extract ?? parseObservation
 const data = ref<any>(),
   busy = ref(false),
   error = ref(''),
@@ -366,6 +377,7 @@ const reason = (code: number) =>
         : '云端暂时不可用'
 const isQwen = computed(() => data.value?.provider === 'qwen-plus')
 const reviewSource = computed(() => {
+  if (props.sandbox) return '按规则整理'
   if (mode.value !== 'ai') {
     if (data.value.authBlocked) return '云端鉴权失败，以下由家庭电脑按规则整理'
     if (data.value.billingBlocked) return '云端额度不足，以下由家庭电脑按规则整理'
@@ -611,6 +623,7 @@ function load() {
   return call(localStorage.sproutSession ? 'resume' : 'init', {}, () => {
     sheet.value = ''
     review.value = false
+    if (props.sandbox?.preview && family.value?.demo) offset.value = props.sandbox.preview - month.value
   })
 }
 function outside(e: PointerEvent) {
@@ -629,6 +642,7 @@ function saveSwap() {
   })
 }
 function manage(openPhone = false) {
+  if (props.sandbox) return show('demoShare')
   invite.value = ''
   joinCode.value = ''
   if (!admin.value) {
@@ -790,7 +804,7 @@ function analyze(ai = false, local = false) {
       fallback: !localRun.value && data.value.local ? 'local' : undefined,
     },
     (v) => {
-      mode.value = v.usedAI ? 'ai' : 'offline'
+      mode.value = v.usedAI || (props.sandbox && v.simulation) ? 'ai' : 'offline'
       fallbackStatus.value = v.fallback
       if (v.fallback) localRun.value = true
       idx.value = undefined
@@ -1057,7 +1071,9 @@ function clearAll() {
   call('clear', {}, () => {
     localStorage.removeItem('sproutSession')
     localStorage.removeItem(selection())
-    window.location.reload()
+    if (props.sandbox)
+      location.assign(location.pathname + (document.documentElement.lang === 'en' ? '?lang=en' : ''))
+    else window.location.reload()
   })
 }
 function printBrief() {
@@ -1169,6 +1185,7 @@ onUnmounted(() => {
   <template v-if="data">
     <StartFamily
       v-if="data.needsProfile"
+      :home="sandbox?.home"
       :busy="busy"
       :legacy="legacy"
       @create="startProfile"
@@ -1184,7 +1201,8 @@ onUnmounted(() => {
     <template v-else>
       <header>
         <div class="wrap top" :class="{ simple }">
-          <button class="brand" @click="go(0)"><img src="../public/seed.svg" alt="" />小芽</button>
+          <a v-if="sandbox" class="brand" :href="sandbox.home"><img src="../public/seed.svg" alt="" />小芽</a>
+          <button v-else class="brand" @click="go(0)"><img src="../public/seed.svg" alt="" />小芽</button>
           <nav v-if="!readonly && careTools">
             <button
               v-for="(n, i) in nav"
@@ -1231,7 +1249,12 @@ onUnmounted(() => {
           @touchstart="startSwipe"
           @touchend="swipe"
         >
-          <Buddy v-if="!now.alert && !risk" :celebrate="celebration" :listening="!!text || review" />
+          <Buddy
+            aria-label="和小芽打招呼"
+            v-if="!now.alert && !risk"
+            :celebrate="celebration"
+            :listening="!!text || review"
+          />
           <div class="garden-copy">
             <p v-if="family.demo" class="sample-tag">示例宝宝</p>
             <h1 v-if="offset" aria-live="polite">
@@ -1331,9 +1354,12 @@ onUnmounted(() => {
               </div>
               <div v-else-if="privateLine" class="line-preview">可存为私有笔记，仅监护人可见。</div>
               <div v-if="text.trim() && !busy && hasModel && data.model" class="permission">
-                本次将原话发给{{
-                  isQwen ? '云端千问' : data.provider
-                }}，确认后用月龄和成长记忆生成计划。<button @click="show('consent')">范围与选项</button>
+                <template v-if="sandbox">演示时用规则识别，确认后匹配示例计划。</template
+                ><template v-else
+                  >本次将原话发给{{
+                    isQwen ? '云端千问' : data.provider
+                  }}，确认后用月龄和成长记忆生成计划。</template
+                ><button @click="show('consent')">范围与选项</button>
               </div>
               <div v-if="text" class="line-controls">
                 <template v-if="!busy">
@@ -1458,7 +1484,12 @@ onUnmounted(() => {
                       :disabled="!admin || busy"
                       @click="show(offset ? 'previewConsent' : 'consent')"
                     >
-                      <Sparkles />{{ monthlyPlan.model === 'qwen-plus' ? '云端千问' : '云端 AI'
+                      <Sparkles />{{
+                        sandbox
+                          ? monthlyPlan.model
+                          : monthlyPlan.model === 'qwen-plus'
+                            ? '云端千问'
+                            : '云端 AI'
                       }}<ChevronDown />
                     </button>
                     <span>{{ text ? '上次计划' : offset ? '预览重点' : '今天先试试' }}</span>
@@ -1776,7 +1807,7 @@ onUnmounted(() => {
         </section>
         <footer>
           <LockKeyhole />{{ roleName[data.role] }} · {{ family.region === 'cn' ? '中国大陆' : '其他地区' }} ·
-          {{ family.demo ? '示例家庭' : '保存在家庭电脑' }} · 仅供照护参考
+          {{ sandbox ? '刷新即清空' : family.demo ? '示例家庭' : '保存在家庭电脑' }} · 仅供照护参考
         </footer>
       </main>
     </template>
@@ -1823,7 +1854,7 @@ onUnmounted(() => {
                 @change="change(detail, 'assign', ($event.target as HTMLSelectElement).value)"
               >
                 <option value="">暂不分工</option>
-                <option v-for="c in carers">{{ c }}</option>
+                <option v-for="c in carers" :value="c">{{ c }}</option>
               </select></label
             >
             <div class="row actions">
@@ -1908,7 +1939,7 @@ onUnmounted(() => {
             <label
               >谁来照护<select v-model="draft.carer">
                 <option :value="undefined">未提及</option>
-                <option v-for="c in carers">{{ c }}</option>
+                <option v-for="c in carers" :value="c">{{ c }}</option>
               </select></label
             >
             <label v-if="draft.carer">仅限当天<input type="checkbox" v-model="draft.temporary" /></label>
@@ -1988,7 +2019,9 @@ onUnmounted(() => {
               {{
                 editing
                   ? '创建后从空白记录开始，不带入示例。请由监护人填写。'
-                  : '家庭资料加密保存在本机服务。仅在同意后使用外部 AI。请为家庭保存恢复码。'
+                  : sandbox
+                    ? '体验数据仅保留在当前页面，刷新即清空。'
+                    : '家庭资料加密保存在本机服务。仅在同意后使用外部 AI。请为家庭保存恢复码。'
               }}
             </p>
           </details>
@@ -2143,12 +2176,19 @@ onUnmounted(() => {
         </template>
         <template v-if="sheet === 'clear'"
           ><h2>清空所有资料？</h2>
-          <p>当前家庭所有宝宝、记录、分工和设备授权将永久删除。旧版未迁移资料和独立备份不受影响。</p>
+          <p v-if="sandbox">将清空本页的体验记录。</p>
+          <p v-else>当前家庭所有宝宝、记录、分工和设备授权将永久删除。旧版未迁移资料和独立备份不受影响。</p>
           <button class="danger" @click="clearAll">确认全部清空</button></template
         >
+        <template v-if="sheet === 'demoShare' && sandbox">
+          <h2>家庭共享</h2>
+          <p>在线体验没有连接家庭服务。请在本机运行小芽后，再邀请家人或连接手机。</p>
+          <a class="primary" :href="sandbox.home + '#start'">查看本机运行方法</a>
+        </template>
         <template v-if="sheet === 'previewConsent'">
           <h2><Sparkles />预览 {{ month + offset }} 月龄计划</h2>
-          <p>
+          <p v-if="sandbox">使用本页记录和分龄参考预览，不调用模型。</p>
+          <p v-else>
             仅本次将当前和目标月龄、已确认的成长观察、首次与最近记录距今天数和两周统计发送至
             {{ data.model }}。对方可能留存输入。
           </p>
@@ -2160,7 +2200,8 @@ onUnmounted(() => {
         </template>
         <template v-if="sheet === 'consent'">
           <h2><Sparkles />{{ text.trim() ? '整理新变化' : '为这个家定制计划' }}</h2>
-          <h4 v-if="data.model">云端 AI · {{ data.provider }}</h4>
+          <h4 v-if="sandbox">演示使用分龄参考和千问示例，不发送输入。</h4>
+          <h4 v-else-if="data.model">云端 AI · {{ data.provider }}</h4>
           <div v-if="data.authBlocked" class="alert">
             上次云端鉴权失败。可重新授权重试，或在家庭电脑双击「配置百炼.command」验证密钥。
           </div>
@@ -2170,8 +2211,8 @@ onUnmounted(() => {
           <p v-if="!data.model && !data.local">未配置模型，仍可按规则记录。</p>
           <template v-if="data.model">
             <div class="quote" v-if="text.trim()">{{ text }}</div>
-            <p v-if="text.trim()">仅本次发送这句话，核对后再生成建议。请先去掉姓名和住址。</p>
-            <p>
+            <p v-if="!sandbox && text.trim()">仅本次发送这句话，核对后再生成建议。请先去掉姓名和住址。</p>
+            <p v-if="!sandbox">
               生成计划会发送月龄、已确认的动作与交流记录、距今天数和两周统计。接收方
               {{ data.model }} 可能留存输入。
             </p>
@@ -2179,7 +2220,9 @@ onUnmounted(() => {
               <summary>查看本次参考的资料</summary>
               <b>{{ month }} 月龄</b>
               <p>{{ data.planFacts || '仅分龄参考' }}</p>
-              <p>包含首次与最近记录距今天数、分龄参考。生成计划不发送生日、排班、历史原话或私有细节。</p>
+              <p v-if="!sandbox">
+                包含首次与最近记录距今天数、分龄参考。生成计划不发送生日、排班、历史原话或私有细节。
+              </p>
             </details>
             <small v-if="data.local">云端不可用时，本次自动切换到本机千问。</small>
             <button

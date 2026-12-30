@@ -82,7 +82,7 @@ const features = computed(() => [
           }}
         </p>
         <div class="buttons">
-          <a class="cta" :href="link('demo/', 0)">{{ t('在线体验', 'Try the demo') }} <ArrowRight /></a
+          <a class="cta" :href="link('demo/')">{{ t('在线体验', 'Try the demo') }} <ArrowRight /></a
           ><a class="ghost" href="#start">{{ t('本地运行', 'Run locally') }} <ArrowDown /></a>
         </div>
       </div>

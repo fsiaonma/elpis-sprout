@@ -6,7 +6,7 @@
 
 **记下宝宝的新变化，看看今天怎么玩、下次留意什么。**
 
-[官网](https://fsiaonma.github.io/elpis-sprout/) · [使用示例](https://fsiaonma.github.io/elpis-sprout/demo/) · [本机运行](#本机运行) · [English](README.md)
+[官网](https://fsiaonma.github.io/elpis-sprout/) · [在线体验](https://fsiaonma.github.io/elpis-sprout/demo/) · [本机运行](#本机运行) · [English](README.md)
 
 <a href="https://fsiaonma.github.io/elpis-sprout/demo/"><img src="docs/site/cover.png" width="900" alt="小芽 · AI 育儿助手，定制每月成长计划"></a>
 
@@ -23,7 +23,9 @@
 | 今天伸手指了指奶瓶 | [对比发音与指物两次记录带来的变化](https://fsiaonma.github.io/elpis-sprout/demo/?story=2) |
 | 想提前看看 15 月龄 | [用同一条记录预览，不修改小满的实际月龄](https://fsiaonma.github.io/elpis-sprout/demo/?story=3) |
 
-点「确认，查看千问建议」，再点「为什么这样建议？」核对记录和阶段依据。网页使用虚构家庭和千问测试结果节选，刷新后不保留体验进度。真实档案、生成计划与家庭共享在本机应用中使用。
+[在线体验](https://fsiaonma.github.io/elpis-sprout/demo/)默认中文，可随时切换到 EN。选择 11 个月，输入“宝宝开始扶着沙发走了”，点「模拟 AI 整理」并确认。展开「大动作」查看记录和分龄依据。切到 15 月龄生成预览，再点「回本月」对照。
+
+官网与本机版共用 Vue 页面、月龄指南和记录逻辑。官网只在当前页面内存中保存体验数据，刷新即清空。请使用虚构资料。浏览器用规则识别输入，匹配已有千问示例或分龄参考，不调用在线模型。真实建档、千问生成和跨设备共享需要运行本机服务。
 
 ## 本机运行
 

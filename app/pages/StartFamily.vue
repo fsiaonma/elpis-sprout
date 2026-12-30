@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { ArrowRight, LockKeyhole, ChevronDown, ChevronUp } from 'lucide-vue-next'
 import Buddy from './Buddy.vue'
-defineProps<{ busy: boolean; legacy: boolean }>()
+defineProps<{ busy: boolean; legacy: boolean; home?: string }>()
 const emit = defineEmits(['create', 'example', 'join', 'migrate'])
 const birth = ref(''),
   nickname = ref(''),
@@ -21,8 +21,9 @@ function start(months?: number) {
 <template>
   <main class="startFamily">
     <div class="intro">
-      <div class="brand"><img src="../public/seed.svg" alt="" />小芽</div>
-      <Buddy />
+      <a v-if="home" class="brand" :href="home"><img src="../public/seed.svg" alt="" />小芽</a>
+      <div v-else class="brand"><img src="../public/seed.svg" alt="" />小芽</div>
+      <Buddy aria-label="和小芽打招呼" />
     </div>
     <section>
       <h1>宝宝几个月啦？</h1>
@@ -65,7 +66,7 @@ function start(months?: number) {
         >
       </details>
       <div class="alternates">
-        <details>
+        <details v-if="!home">
           <summary>加入已有家庭</summary>
           <input type="password" v-model.trim="code" autocomplete="off" placeholder="邀请码或恢复码" />
           <button class="link" :disabled="busy || code.length !== 64" @click="emit('join', code)">
@@ -75,7 +76,8 @@ function start(months?: number) {
         <button class="link" :disabled="busy" @click="emit('example')">体验示例</button>
       </div>
       <button v-if="legacy" class="link" @click="emit('migrate')">迁移旧版资料</button>
-      <small><LockKeyhole />存在家庭电脑，使用云端 AI 前会先问你</small>
+      <small v-if="home"><LockKeyhole />请用虚构资料，刷新即清空</small
+      ><small v-else><LockKeyhole />存在家庭电脑，使用云端 AI 前会先问你</small>
     </section>
   </main>
 </template>

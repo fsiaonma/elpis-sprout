@@ -18,7 +18,7 @@ export const notes = computed(() => [
   t('今天伸出手，指了指奶瓶。', 'Today Manman pointed at the bottle.'),
   t('再过几个月，可以怎么回应小满的手势？', 'How might we respond to pointing in a few months?'),
 ])
-const english = [
+export const english = [
   [
     'Cruise and pause for a toy',
     'Put a soft ball by the sofa. Wait for your baby to pause and reach for it.',
@@ -56,17 +56,16 @@ export function init(demo = false) {
     description.content = t(
       chineseDescription,
       demo
-        ? 'Explore four scenes with Manman, from cruising at 11 months to a preview at 15 months. This demo uses fictional observations and saved Qwen responses.'
+        ? 'Try the Sprout app with sample plans for ages 1 to 24 months. Nothing is uploaded. Reload to reset.'
         : 'Sprout helps families turn observations and a baby’s age into a monthly play plan for ages 1 to 24 months.',
     )
     document.documentElement.lang = t('zh-CN', 'en')
     document.title = demo
-      ? t('小芽使用示例 · 小满的成长计划', 'Sprout · Explore a sample plan')
+      ? t('小芽 · 在线体验', 'Sprout · Live demo')
       : t('小芽 · AI 育儿助手，定制每月成长计划', '小芽 Sprout · Monthly play plans for your baby')
     const url = new URL(location.href)
     if (en.value) url.searchParams.set('lang', 'en')
     else url.searchParams.delete('lang')
-    if (demo) url.searchParams.set('story', story.value)
     history.replaceState(null, '', url)
   })
 }
